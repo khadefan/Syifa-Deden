@@ -879,7 +879,7 @@
                 Deden
             </h2>
             <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 16px;">
-                Kepada Yth.<br><strong>Bapak/Ibu/Saudara/i</strong>
+                Kepada Yth.<br><strong id="guestDisplayName" style="font-size: 1.15rem; color: var(--text-dark); display: inline-block; margin-top: 4px;">Bapak/Ibu/Saudara/i</strong>
             </p>
             <button type="button" class="btn-primary" id="openInvitationBtn" style="margin-top: 28px;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1100,7 +1100,7 @@
                     <span class="bank-badge">BANK BRI</span>
                     <p class="account-number">6977-0105-0790-531</p>
                     <p class="account-name">a.n. <strong>Syifa Rahmawati</strong></p>
-                    <button type="button" class="btn-copy" onclick="copyText('123401005678539', this)">
+                    <button type="button" class="btn-copy" onclick="copyText('697701050790531', this)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span>Salin No. Rekening</span>
                     </button>
@@ -1219,6 +1219,22 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             
+            // 0. NAMA TAMU OTOMATIS DARI PARAMETER URL (?to=Nama+Tamu atau ?nama=Nama+Tamu)
+            const urlParams = new URLSearchParams(window.location.search);
+            const rawGuestName = urlParams.get('to') || urlParams.get('nama');
+            if (rawGuestName && rawGuestName.trim() !== '') {
+                const cleanGuestName = rawGuestName.replace(/\+/g, ' ').trim();
+                const guestDisplayEl = document.getElementById('guestDisplayName');
+                const guestInputEl = document.getElementById('guestName');
+                
+                if (guestDisplayEl) {
+                    guestDisplayEl.textContent = cleanGuestName;
+                }
+                if (guestInputEl) {
+                    guestInputEl.value = cleanGuestName;
+                }
+            }
+
             // 1. KONTROL COVER & MUSIK OTOMATIS
             const coverOverlay = document.getElementById('coverOverlay');
             const openInvitationBtn = document.getElementById('openInvitationBtn');
@@ -1400,6 +1416,9 @@
 
                     feedbackBox.style.display = 'block';
                     rsvpForm.reset();
+                    if (rawGuestName && rawGuestName.trim() !== '') {
+                        document.getElementById('guestName').value = rawGuestName.replace(/\+/g, ' ').trim();
+                    }
                     guestCountGroup.style.display = 'block';
 
                     setTimeout(() => {
